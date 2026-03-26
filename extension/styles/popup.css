@@ -1,0 +1,600 @@
+/* ================================================================
+   FinApply Auto-Fill — Popup Styles  (v2.6.0)
+   ================================================================ */
+
+:root {
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --green: #10b981;
+  --green-hover: #059669;
+  --green-light: #ecfdf5;
+  --amber: #f59e0b;
+  --amber-light: #fffbeb;
+  --red: #ef4444;
+  --red-light: #fef2f2;
+  --blue: #3b82f6;
+  --blue-light: #eff6ff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --radius: 8px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 360px;
+  min-height: 200px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  color: var(--gray-800);
+  background: #ffffff;
+  line-height: 1.5;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+#header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--gray-200);
+  background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.header-brand h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  font-size: 11px;
+  color: var(--gray-500);
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+/* ---- Auth badge ---- */
+.auth-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.auth-badge-connected {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.auth-badge-disconnected {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+.auth-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.auth-badge-connected .auth-dot {
+  background: var(--green);
+}
+
+.auth-badge-disconnected .auth-dot {
+  background: var(--gray-400);
+}
+
+/* ---- Sections ---- */
+.section {
+  padding: 16px;
+}
+
+.section-desc {
+  font-size: 12.5px;
+  color: var(--gray-600);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.section-desc a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.section-desc a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Input group ---- */
+.input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  font-size: 13px;
+  color: var(--gray-800);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.error-text {
+  color: var(--red);
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-fill {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 14px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
+}
+
+.btn-fill:hover:not(:disabled) {
+  background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+}
+
+.btn-fill:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-link {
+  background: none;
+  color: var(--gray-500);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 0;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-link:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+/* ---- User profile ---- */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--primary-light);
+  margin-bottom: 14px;
+}
+
+.user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-800);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-email {
+  font-size: 11.5px;
+  color: var(--gray-500);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Site / page status ---- */
+.site-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--gray-50);
+  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+
+/* Known ATS career site with fields */
+.site-status.site-ats {
+  background: var(--green-light);
+  color: #065f46;
+}
+
+/* Any site with fillable fields */
+.site-status.site-ready {
+  background: var(--blue-light);
+  color: #1e40af;
+}
+
+/* No forms detected */
+.site-status.site-noforms {
+  background: var(--gray-100);
+  color: var(--gray-500);
+}
+
+.site-icon {
+  font-size: 16px;
+}
+
+/* ---- Loading state ---- */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--gray-200);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+  margin-bottom: 4px;
+}
+
+.loading-hint {
+  font-size: 11.5px;
+  color: var(--gray-500);
+}
+
+/* ---- Stop button (v2.7.0) ---- */
+.btn-stop {
+  margin-top: 12px;
+  padding: 6px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--gray-100);
+  color: var(--red);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.btn-stop:hover {
+  background: var(--red-light);
+  border-color: var(--red);
+}
+
+/* ---- Re-auth prompt (401 handling) ---- */
+.reauth-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--red-light);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.reauth-icon {
+  font-size: 28px;
+  color: var(--red);
+}
+
+.reauth-text {
+  font-size: 12.5px;
+  color: #991b1b;
+  line-height: 1.5;
+}
+
+/* ---- Results ---- */
+.results-summary {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.result-stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+  border-radius: var(--radius);
+}
+
+.result-stat-filled {
+  background: var(--green-light);
+}
+
+.result-stat-skipped {
+  background: var(--amber-light);
+}
+
+.stat-number {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.result-stat-filled .stat-number {
+  color: var(--green);
+}
+
+.result-stat-skipped .stat-number {
+  color: var(--amber);
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ---- Results list ---- */
+.results-list {
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius);
+}
+
+.result-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 12px;
+}
+
+.result-item:last-child {
+  border-bottom: none;
+}
+
+.result-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  margin-top: 1px;
+}
+
+.result-item-filled .result-icon {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.result-item-skipped .result-icon {
+  background: var(--amber-light);
+  color: var(--amber);
+}
+
+.result-label {
+  flex: 1;
+  color: var(--gray-700);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.result-reason {
+  font-size: 11px;
+  color: var(--gray-500);
+  font-style: italic;
+}
+
+.result-reason-file {
+  color: var(--green);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ---- Stop reason banner (multi-page) ---- */
+.result-stop-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--gray-700);
+  background: var(--blue-light);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.stop-icon {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+/* ---- Footer ---- */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-100);
+  margin-top: 14px;
+}
+
+/* ---- Scrollbar ---- */
+.results-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.results-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.results-list::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 3px;
+}
+
+/* ---- Validating state (API key check) ---- */
+.validating-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--gray-600);
+}
+
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--gray-200);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ---- Loading progress bar ---- */
+.loading-progress {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary) 0%, #818cf8 100%);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+.progress-label {
+  font-size: 11px;
+  color: var(--gray-500);
+  font-weight: 500;
+}
