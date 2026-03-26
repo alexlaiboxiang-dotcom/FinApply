@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinApply Auto-Fill</title>
+  <link rel="stylesheet" href="styles/popup.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header id="header">
+      <div class="header-brand">
+        <img src="icons/icon32.png" alt="FinApply" class="header-logo" />
+        <div>
+          <h1>FinApply</h1>
+          <span class="header-subtitle">Auto-Fill</span>
+        </div>
+      </div>
+      <div id="auth-indicator" class="auth-badge auth-badge-disconnected">
+        <span class="auth-dot"></span>
+        <span id="auth-label">Not connected</span>
+      </div>
+    </header>
+
+    <!-- Login Section -->
+    <section id="section-login" class="section">
+      <p class="section-desc">Enter your FinApply API key to get started. You can generate one from your <a href="https://strange-fin-path-flow.base44.app/profile" target="_blank" rel="noopener">FinApply Profile page</a>. API keys are permanent and do not expire.</p>
+      <div class="input-group">
+        <input type="password" id="apikey-input" placeholder="Paste your API key here…" autocomplete="off" />
+        <button id="btn-save-key" class="btn btn-primary">Save</button>
+      </div>
+      <p id="login-error" class="error-text" style="display:none;"></p>
+      <div id="validating-state" class="validating-state" style="display:none;">
+        <div class="spinner-small"></div>
+        <span>Validating API key…</span>
+      </div>
+    </section>
+
+    <!-- Logged-in Section -->
+    <section id="section-main" class="section" style="display:none;">
+      <!-- User profile -->
+      <div id="user-profile" class="user-profile" style="display:none;">
+        <div class="user-avatar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div class="user-info">
+          <span id="user-name" class="user-name"></span>
+          <span id="user-email" class="user-email"></span>
+        </div>
+      </div>
+
+      <!-- Page status -->
+      <div id="site-status" class="site-status">
+        <span id="site-icon" class="site-icon">&#9898;</span>
+        <span id="site-label">Checking page…</span>
+      </div>
+
+      <!-- Fill button -->
+      <button id="btn-fill" class="btn btn-fill" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <span>Fill This Page</span>
+      </button>
+
+      <!-- Loading state -->
+      <div id="loading-state" class="loading-state" style="display:none;">
+        <div class="spinner"></div>
+        <p id="loading-text" class="loading-text">Analyzing form and generating answers…</p>
+        <p id="loading-hint" class="loading-hint">This may take 10–15 seconds while the AI processes your profile.</p>
+        <div id="loading-progress" class="loading-progress" style="display:none;">
+          <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+          <span id="progress-label" class="progress-label">0/0 fields</span>
+        </div>
+        <button id="btn-stop" class="btn btn-stop">Stop</button>
+      </div>
+
+      <!-- Re-auth prompt (shown on 401) -->
+      <div id="reauth-prompt" class="reauth-prompt" style="display:none;">
+        <div class="reauth-icon">&#9888;</div>
+        <p class="reauth-text">Your API key is no longer valid. It may have been regenerated.</p>
+        <button id="btn-reauth" class="btn btn-primary">Enter New Key</button>
+      </div>
+
+      <!-- Results -->
+      <div id="results-section" style="display:none;">
+        <div class="results-summary">
+          <div class="result-stat result-stat-filled">
+            <span id="count-filled" class="stat-number">0</span>
+            <span class="stat-label">Filled</span>
+          </div>
+          <div class="result-stat result-stat-skipped">
+            <span id="count-skipped" class="stat-number">0</span>
+            <span class="stat-label">Skipped</span>
+          </div>
+        </div>
+        <div id="results-list" class="results-list"></div>
+      </div>
+
+      <!-- Logout -->
+      <div class="footer-actions">
+        <button id="btn-logout" class="btn btn-link">Remove API key</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="scripts/popup.js"></script>
+</body>
+</html>
